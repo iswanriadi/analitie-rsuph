@@ -40,4 +40,11 @@ abstract class BaseController extends Controller
 
         return $this->response->setJSON($response)->setStatusCode($code);
     }
+
+    public function validasiResponse($validasi)
+    {
+        if ($validasi !== null) {
+            return $this->response->setJSON($validasi['response'])->setStatusCode($validasi['code']);
+        }
+    }
 }
