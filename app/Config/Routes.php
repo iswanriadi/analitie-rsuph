@@ -33,6 +33,16 @@ $routes->group('pd', function ($routes) {
     });
 });
 
+$routes->group('laporan', function ($routes) {
+    $routes->group('sensus', function ($routes) {
+        $routes->group('ri', function ($routes) {
+            $routes->get('/', 'Laporan\SensusRi::index', ['filter' => 'acl:laporan/sensus/ri,read']);
+            $routes->post('fetch-dt', 'Laporan\SensusRi::fetchDt', ['filter' => 'acl:laporan/sensus/ri,read']);
+            $routes->post('excel', 'Laporan\SensusRi::excel', ['filter' => 'acl:laporan/sensus/ri,download']);
+        });
+    });
+});
+
 $routes->add('(:any)', function () {
     helper('acl');
     if (request()->isAJAX()) {
