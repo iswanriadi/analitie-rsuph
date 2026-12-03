@@ -22,6 +22,17 @@ $routes->patch('profil', 'Pengaturan\Profil::update', ['filter' => 'acl:profil,u
 $routes->get('password', 'Pengaturan\Password::index', ['filter' => 'acl:password,read,true']);
 $routes->patch('password', 'Pengaturan\Password::update', ['filter' => 'acl:password,update,true']);
 
+$routes->group('pd', function ($routes) {
+    $routes->group('mapping', function ($routes) {
+        $routes->group('ri-gabung', function ($routes) {
+            $routes->get('/', 'PengolahanData\MappingRiGabung::index', ['filter' => 'acl:pd/mapping/ri-gabung,read']);
+            $routes->post('fetch-dt', 'PengolahanData\MappingRiGabung::fetchDt', ['filter' => 'acl:pd/mapping/ri-gabung,read']);
+            $routes->get('(:segment)/(:segment)', 'PengolahanData\MappingRiGabung::show/$1/$2', ['filter' => 'acl:pd/mapping/ri-gabung,read']);
+            $routes->post('simpan/(:segment)', 'PengolahanData\MappingRiGabung::update/$1', ['filter' => 'acl:pd/mapping/ri-gabung,update']);
+        });
+    });
+});
+
 $routes->add('(:any)', function () {
     helper('acl');
     if (request()->isAJAX()) {
